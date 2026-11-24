@@ -4,10 +4,12 @@
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.system.envVars;
       userCfg = config.commonModules.system.user;
-    in {
+    in
+    {
       options.nixosModules.system.envVars = {
         muProfile = lib.mkOption {
           type = lib.types.str;
@@ -18,21 +20,20 @@
 
         extraPaths = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          default = [];
-          example = ["${userCfg.homeDirectory}/.local/bin"];
+          default = [ ];
+          example = [ "${userCfg.homeDirectory}/.local/bin" ];
           description = "Additional paths to add to PATH";
         };
       };
 
       config = {
         environment.sessionVariables = {
-          PATH =
-            [
-              "${userCfg.homeDirectory}/.cargo/bin"
-              "${userCfg.homeDirectory}/.cache/rebar3/bin"
-              "${userCfg.homeDirectory}/bin"
-            ]
-            ++ cfg.extraPaths;
+          PATH = [
+            "${userCfg.homeDirectory}/.cargo/bin"
+            "${userCfg.homeDirectory}/.cache/rebar3/bin"
+            "${userCfg.homeDirectory}/bin"
+          ]
+          ++ cfg.extraPaths;
           MU_PROFILE = cfg.muProfile;
         };
       };
@@ -43,9 +44,11 @@
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.homeModules.envVars;
-    in {
+    in
+    {
       options.homeModules.envVars = {
         muProfile = lib.mkOption {
           type = lib.types.str;
@@ -56,7 +59,7 @@
 
         editor = lib.mkOption {
           type = lib.types.str;
-          default = "n";
+          default = "emacsclient -t -a emacs";
           example = "nvim";
           description = "Default text editor command";
         };
@@ -84,8 +87,8 @@
 
         extraSessionPaths = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          default = [];
-          example = ["$HOME/.local/bin"];
+          default = [ ];
+          example = [ "$HOME/.local/bin" ];
           description = "Additional paths to add to session PATH";
         };
       };
@@ -93,13 +96,14 @@
       config = {
         home.sessionVariables = {
           EDITOR = cfg.editor;
+          VISUAL = cfg.editor;
           BROWSER = cfg.browser;
           TERMINAL = cfg.terminal;
           MANPAGER = cfg.manpager;
           MU_PROFILE = cfg.muProfile;
         };
 
-        home.sessionPath = ["$HOME/.config/emacs/bin/"] ++ cfg.extraSessionPaths;
+        home.sessionPath = [ "$HOME/.config/emacs/bin/" ] ++ cfg.extraSessionPaths;
       };
     }
   );

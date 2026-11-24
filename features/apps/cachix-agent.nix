@@ -4,7 +4,8 @@
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
         services.cachix-agent.enable = true;
       };

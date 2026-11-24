@@ -2,10 +2,12 @@
   config,
   inputs,
   ...
-}: let
+}:
+let
   inherit (inputs) self nixpkgs home-manager;
   outputs = self;
-  mkSystem = name:
+  mkSystem =
+    name:
     nixpkgs.lib.nixosSystem {
       modules = [
         config.dendritic.profiles.${name}.common
@@ -13,7 +15,8 @@
         config.dendritic.nixos.base
       ];
     };
-  mkHome = name:
+  mkHome =
+    name:
     home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {
         system = "x86_64-linux";
@@ -26,9 +29,10 @@
         config.dendritic.home.base
       ];
     };
-in {
+in
+{
   flake = {
-    overlays = import ../../overlays {inherit inputs;};
+    overlays = import ../../overlays { inherit inputs; };
     nixosModules = import ../../modules/nixos;
     commonModules = import ../../modules/common;
     homeModules = import ../../modules/home-manager;

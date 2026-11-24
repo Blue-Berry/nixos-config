@@ -5,9 +5,10 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
-        home.packages = [pkgs.ghostty];
+        home.packages = [ pkgs.ghostty ];
         programs.ghostty = {
           enable = true;
           enableZshIntegration = true;

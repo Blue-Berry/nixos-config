@@ -89,20 +89,35 @@
     };
   };
 
-  outputs = inputs: let
-    inherit (inputs.nixpkgs) lib;
-    importFeatures = dir:
-      lib.concatLists (lib.mapAttrsToList (name: kind: let
-        path = dir + "/${name}";
-      in
-        if kind == "directory"
-        then importFeatures path
-        else if kind == "regular" && lib.hasSuffix ".nix" name
-        then [path]
-        else []) (builtins.readDir dir));
-  in
-    inputs.flake-parts.lib.mkFlake {inherit inputs;} {
+  outputs =
+    inputs:
+    let
+      inherit (inputs.nixpkgs) lib;
+      importFeatures =
+        dir:
+        lib.concatLists (
+          lib.mapAttrsToList (
+            name: kind:
+            let
+              path = dir + "/${name}";
+            in
+            if kind == "directory" then
+              importFeatures path
+            else if kind == "regular" && lib.hasSuffix ".nix" name then
+              [ path ]
+            else
+              [ ]
+          ) (builtins.readDir dir)
+        );
+    in
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = importFeatures ./features;
-      systems = ["aarch64-linux" "i686-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin"];
+      systems = [
+        "aarch64-linux"
+        "i686-linux"
+        "x86_64-linux"
+        "aarch64-darwin"
+        "x86_64-darwin"
+      ];
     };
 }

@@ -5,20 +5,28 @@
       config,
       ...
     }:
-      with lib; let
-        hexDigitToInt = c: let
+    with lib;
+    let
+      hexDigitToInt =
+        c:
+        let
           hexChars = "0123456789abcdef";
         in
-          stringLength (head (splitString c (toLower hexChars)));
+        stringLength (head (splitString c (toLower hexChars)));
 
-        hexToRgb = hexColor: let
+      hexToRgb =
+        hexColor:
+        let
           r = substring 0 2 hexColor;
           g = substring 2 2 hexColor;
           b = substring 4 2 hexColor;
           toDecimal = hex: hexDigitToInt (substring 0 1 hex) * 16 + hexDigitToInt (substring 1 1 hex);
-        in "${toString (toDecimal r)};${toString (toDecimal g)};${toString (toDecimal b)}";
+        in
+        "${toString (toDecimal r)};${toString (toDecimal g)};${toString (toDecimal b)}";
 
-        generateLsColors = colors: let
+      generateLsColors =
+        colors:
+        let
           mkColor = color: "38;2;${hexToRgb color}";
           colorMap = {
             # Special files and directories
@@ -101,29 +109,30 @@
             "*.zsh" = mkColor colors.base0D;
           };
         in
-          concatStringsSep ":" (mapAttrsToList (k: v: "${k}=${v}") colorMap);
-      in {
-        config = {
-          environment.sessionVariables = {
-            LS_COLORS = generateLsColors config.lib.stylix.colors;
-          };
-
-          environment.extraInit = ''
-            export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
-          '';
-
-          programs.bash.interactiveShellInit = ''
-            export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
-          '';
-
-          programs.zsh.interactiveShellInit = mkIf config.programs.zsh.enable ''
-            export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
-          '';
-
-          programs.fish.interactiveShellInit = mkIf config.programs.fish.enable ''
-            set -gx LS_COLORS "${generateLsColors config.lib.stylix.colors}"
-          '';
+        concatStringsSep ":" (mapAttrsToList (k: v: "${k}=${v}") colorMap);
+    in
+    {
+      config = {
+        environment.sessionVariables = {
+          LS_COLORS = generateLsColors config.lib.stylix.colors;
         };
-      }
+
+        environment.extraInit = ''
+          export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
+        '';
+
+        programs.bash.interactiveShellInit = ''
+          export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
+        '';
+
+        programs.zsh.interactiveShellInit = mkIf config.programs.zsh.enable ''
+          export LS_COLORS="${generateLsColors config.lib.stylix.colors}"
+        '';
+
+        programs.fish.interactiveShellInit = mkIf config.programs.fish.enable ''
+          set -gx LS_COLORS "${generateLsColors config.lib.stylix.colors}"
+        '';
+      };
+    }
   );
 }

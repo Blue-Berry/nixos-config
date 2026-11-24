@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         services.jackett = {
           package = pkgs.jackett;

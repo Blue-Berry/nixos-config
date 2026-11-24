@@ -4,7 +4,8 @@
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
         programs.vivid = {
           enable = true;

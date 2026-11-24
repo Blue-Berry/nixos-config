@@ -4,7 +4,8 @@
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
         dconf.settings = {
           "org/gnome/desktop/interface" = {

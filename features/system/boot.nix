@@ -5,9 +5,11 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.boot;
-    in {
+    in
+    {
       options.nixosModules.boot = {
         kernelPackages = lib.mkOption {
           type = lib.types.raw;
@@ -24,8 +26,8 @@
 
       config = {
         boot.loader.efi.canTouchEfiVariables = true;
-        boot.kernelModules = ["uinput"];
-        boot.binfmt.emulatedSystems = ["aarch64-linux"];
+        boot.kernelModules = [ "uinput" ];
+        boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
         boot.kernelPackages = cfg.kernelPackages;
 

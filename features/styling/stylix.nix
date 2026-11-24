@@ -1,11 +1,12 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.nixos.commonSystem = (
     {
       lib,
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         # NixOS-specific stylix targets only
         # Base config (image, polarity, cursor, fonts) comes from common module
@@ -32,7 +33,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         # home-manager-specific stylix configuration
         # Base config comes from common module
@@ -46,7 +48,7 @@
           };
           targets = {
             zen-browser = {
-              profileNames = ["Main"];
+              profileNames = [ "Main" ];
               enable = false;
             };
             hyprland.hyprpaper.enable = true;

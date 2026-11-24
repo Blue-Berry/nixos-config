@@ -4,7 +4,8 @@
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
         nix.settings = {
           substituters = lib.mkOrder 1100 [

@@ -4,9 +4,11 @@
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.system.gc;
-    in {
+    in
+    {
       options.nixosModules.system.gc = {
         grubConfigurationLimit = lib.mkOption {
           type = lib.types.int;
@@ -31,8 +33,8 @@
 
         optimiseDates = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          default = ["daily"];
-          example = ["weekly"];
+          default = [ "daily" ];
+          example = [ "weekly" ];
           description = "When to run nix store optimization";
         };
 

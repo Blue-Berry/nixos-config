@@ -1,4 +1,4 @@
-{config, ...}: {
+{ config, ... }: {
   dendritic.nixos.optional.optimus = {
     hardware.nvidia.prime = {
       sync.enable = true;
@@ -6,9 +6,9 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
-  dendritic.nixos.optional.nvidia = {config, ...}: {
+  dendritic.nixos.optional.nvidia = { config, ... }: {
     hardware.graphics.enable = true;
-    services.xserver.videoDrivers = ["nvidia"];
+    services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
       modesetting.enable = true;
       powerManagement.enable = false;

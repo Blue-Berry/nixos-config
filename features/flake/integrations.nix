@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.nixos.base = {
     imports = [
       inputs.stylix.nixosModules.stylix

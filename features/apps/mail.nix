@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       # XOAUTH2 (Office365) needs a Cyrus SASL plugin. SASL loads plugins from one
       # dir, so merge the base mechs (PLAIN/LOGIN, for Gmail) with xoauth2 and point
       # SASL_PATH at the result.
@@ -36,18 +37,21 @@
       # For indexing: an open mu4e holds the Xapian write lock, so a CLI `mu index`
       # fails with "database locked" whenever Emacs is up — reindex through the live
       # mu server via emacsclient when it's running, else fall back to the CLI.
-      mailSync = name: syncCmd: "${pkgs.writeShellScript "mail-sync-${name}" ''
-        exec ${pkgs.util-linux}/bin/flock -w 300 "$HOME/.cache/mail-sync.lock" \
-          ${pkgs.bash}/bin/bash -c '
-            ${syncCmd}
-            if [ "$(${emacsclient} -e "(and (fboundp (quote mu4e-running-p)) (mu4e-running-p))" 2>/dev/null)" = t ]; then
-              ${emacsclient} -e "(mu4e-update-index)" >/dev/null 2>&1
-            else
-              ${lib.getExe pkgs.mu} index
-            fi
-          '
-      ''}";
-    in {
+      mailSync =
+        name: syncCmd:
+        "${pkgs.writeShellScript "mail-sync-${name}" ''
+          exec ${pkgs.util-linux}/bin/flock -w 300 "$HOME/.cache/mail-sync.lock" \
+            ${pkgs.bash}/bin/bash -c '
+              ${syncCmd}
+              if [ "$(${emacsclient} -e "(and (fboundp (quote mu4e-running-p)) (mu4e-running-p))" 2>/dev/null)" = t ]; then
+                ${emacsclient} -e "(mu4e-update-index)" >/dev/null 2>&1
+              else
+                ${lib.getExe pkgs.mu} index
+              fi
+            '
+        ''}";
+    in
+    {
       config = {
         # `mu` provides both the CLI indexer and the matching mu4e elisp; prefer it
         # over epkgs.mu4e so the library version matches the binary (see emacs.nix).
@@ -93,11 +97,11 @@
         # speaks XOAUTH2 in Go and needs no plugin. The timer syncs both accounts
         # through the same lock as the push hooks.
         systemd.user.services.mbsync.Service = {
-          Environment = ["SASL_PATH=${saslPath}"];
+          Environment = [ "SASL_PATH=${saslPath}" ];
           ExecStart = lib.mkForce (mailSync "all" "${pkgs.isync}/bin/mbsync -a");
         };
-        systemd.user.services."imapnotify-gmail".Service.Environment = ["SASL_PATH=${saslPath}"];
-        systemd.user.services."imapnotify-outlook".Service.Environment = ["SASL_PATH=${saslPath}"];
+        systemd.user.services."imapnotify-gmail".Service.Environment = [ "SASL_PATH=${saslPath}" ];
+        systemd.user.services."imapnotify-outlook".Service.Environment = [ "SASL_PATH=${saslPath}" ];
 
         accounts.email = {
           maildirBasePath = "Mail"; # ~/Mail/<account>; `mu init --maildir=~/Mail`
@@ -135,7 +139,7 @@
 
               imapnotify = {
                 enable = true;
-                boxes = ["INBOX"];
+                boxes = [ "INBOX" ];
                 # Sync only INBOX on push (the box we watch); a full multi-folder
                 # sync is ~4x slower over Gmail's latency. The timer covers the rest.
                 onNotify = mailSync "gmail" "${pkgs.isync}/bin/mbsync gmail:INBOX";
@@ -168,7 +172,7 @@
 
               imapnotify = {
                 enable = true;
-                boxes = ["INBOX"];
+                boxes = [ "INBOX" ];
                 onNotify = mailSync "outlook" "${pkgs.isync}/bin/mbsync outlook:INBOX";
                 extraConfig.xoauth2 = true;
               };

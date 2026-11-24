@@ -1,10 +1,11 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.nixos.commonSystem = (
     {
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.greeter.dankGreeter;
       # Needed to fix a bug when starting dms-greeter (should remove when fixed)
       niriGreeterConfig = ''
@@ -26,7 +27,8 @@
           background-color "#000000"
         }
       '';
-    in {
+    in
+    {
       imports = [
         inputs.dank-greeter.nixosModules.default
       ];

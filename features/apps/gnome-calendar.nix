@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         programs.dconf.enable = true;
         services.gnome.evolution-data-server.enable = true;

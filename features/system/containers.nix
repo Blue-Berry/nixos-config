@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         virtualisation = {
           containers.enable = true;

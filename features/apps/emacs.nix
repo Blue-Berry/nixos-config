@@ -1,40 +1,43 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.nixos.commonApps = (
     {
       lib,
       config,
       pkgs,
       ...
-    }: let
-      emacs = with pkgs;
+    }:
+    let
+      emacs =
+        with pkgs;
         (emacsPackagesFor emacs-pgtk).emacsWithPackages (
-          epkgs:
-            with epkgs; [
-              # treesit-grammars.with-all-grammars
-              vterm
-              nixfmt
-              apheleia
-              ocp-indent
-              ocamlformat
-              merlin
-              shfmt
-              utop
-              djvu
-              flymake-golangci
-              flycheck-golangci-lint
-              gnuplot
-              mu4e
-              pdf-tools
-            ]
+          epkgs: with epkgs; [
+            # treesit-grammars.with-all-grammars
+            vterm
+            nixfmt
+            apheleia
+            ocp-indent
+            ocamlformat
+            merlin
+            shfmt
+            utop
+            djvu
+            flymake-golangci
+            flycheck-golangci-lint
+            gnuplot
+            mu4e
+            pdf-tools
+          ]
         );
 
-      mkLauncherEntry = title: {
-        prefix ? "launcher-",
-        description ? "",
-        icon,
-        exec,
-        categories ? [],
-      }:
+      mkLauncherEntry =
+        title:
+        {
+          prefix ? "launcher-",
+          description ? "",
+          icon,
+          exec,
+          categories ? [ ],
+        }:
         pkgs.makeDesktopItem (
           {
             inherit icon exec categories;
@@ -42,14 +45,16 @@
             desktopName = title;
           }
           // (
-            if description != ""
-            then {
-              genericName = description;
-            }
-            else {}
+            if description != "" then
+              {
+                genericName = description;
+              }
+            else
+              { }
           )
         );
-    in {
+    in
+    {
       config = {
         nixpkgs.overlays = [
           inputs.emacs-overlay.overlays.default
@@ -92,12 +97,11 @@
           # For image preview
           vips
           (aspellWithDicts (
-            ds:
-              with ds; [
-                en
-                # en-computers
-                # en-science
-              ]
+            ds: with ds; [
+              en
+              # en-computers
+              # en-science
+            ]
           ))
         ];
 

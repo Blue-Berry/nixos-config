@@ -5,9 +5,10 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
-        home.packages = [pkgs.kitty];
+        home.packages = [ pkgs.kitty ];
         programs.kitty = {
           enable = true;
           themeFile = "Catppuccin-Mocha";

@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         services.xserver.videoDrivers = [
           "displaylink"

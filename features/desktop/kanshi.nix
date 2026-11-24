@@ -5,13 +5,15 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.homeModules.desktop.kanshi;
-    in {
+    in
+    {
       options.homeModules.desktop.kanshi = {
         settings = lib.mkOption {
           type = lib.types.listOf lib.types.attrs;
-          default = [];
+          default = [ ];
           example = lib.literalExpression ''
             [
               { include = "path/to/included/files"; }

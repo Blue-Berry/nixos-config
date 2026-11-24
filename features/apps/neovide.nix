@@ -5,9 +5,10 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
-        home.packages = [pkgs.neovide];
+        home.packages = [ pkgs.neovide ];
         programs.neovide = {
           enable = true;
           settings = {

@@ -1,7 +1,9 @@
-{inputs, ...}: let
+{ inputs, ... }:
+let
   outputs = inputs.self;
   profileInputs = inputs.self.inputs;
-in {
+in
+{
   dendritic.nixos.base = (
     # This is your system's configuration file.
     # Use this to configure your system environment (it replaces /etc/nixos/configuration.nix)
@@ -10,7 +12,8 @@ in {
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       nixpkgs = {
         # You can add overlays here
         overlays = [
@@ -36,27 +39,29 @@ in {
         };
       };
 
-      nix = let
-        flakeInputs = lib.filterAttrs (_: lib.isType "flake") profileInputs;
-      in {
-        settings = {
-          # Enable flakes and new 'nix' command
-          experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-          # Opinionated: disable global registry
-          flake-registry = "";
-          # Workaround for https://github.com/NixOS/nix/issues/9574
-          nix-path = config.nix.nixPath;
-        };
-        # Opinionated: disable channels
-        channel.enable = false;
+      nix =
+        let
+          flakeInputs = lib.filterAttrs (_: lib.isType "flake") profileInputs;
+        in
+        {
+          settings = {
+            # Enable flakes and new 'nix' command
+            experimental-features = [
+              "nix-command"
+              "flakes"
+            ];
+            # Opinionated: disable global registry
+            flake-registry = "";
+            # Workaround for https://github.com/NixOS/nix/issues/9574
+            nix-path = config.nix.nixPath;
+          };
+          # Opinionated: disable channels
+          channel.enable = false;
 
-        # Opinionated: make flake registry and nix path match flake inputs
-        registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
-        nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
-      };
+          # Opinionated: make flake registry and nix path match flake inputs
+          registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
+          nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+        };
 
       #NOTE: Basic system configuration
       programs.firefox.enable = true;

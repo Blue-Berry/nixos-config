@@ -5,9 +5,10 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
-        services.udev.packages = [pkgs.gowin-udev];
+        services.udev.packages = [ pkgs.gowin-udev ];
       };
     }
   );

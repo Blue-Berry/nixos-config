@@ -5,9 +5,10 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
-        environment.shells = with pkgs; [zsh];
+        environment.shells = with pkgs; [ zsh ];
         users.defaultUserShell = pkgs.zsh;
         programs.zsh.enable = true;
       };
@@ -19,7 +20,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         home.packages = with pkgs; [
           zsh

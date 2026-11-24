@@ -4,9 +4,11 @@
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.apps.ollama;
-    in {
+    in
+    {
       options.nixosModules.apps.ollama = {
         acceleration = lib.mkOption {
           type = lib.types.enum [
@@ -35,7 +37,7 @@
 
         loadModels = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          default = [];
+          default = [ ];
           example = [
             "llama2"
             "codellama"

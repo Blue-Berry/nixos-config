@@ -1,11 +1,12 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.home.commonPackages = (
     {
       lib,
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       imports = [
         inputs.zen-browser.homeModules.beta
       ];

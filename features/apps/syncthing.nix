@@ -5,13 +5,15 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.homeModules.syncthing;
-    in {
+    in
+    {
       options.homeModules.syncthing = {
         devices = lib.mkOption {
           type = lib.types.attrs;
-          default = {};
+          default = { };
           example = lib.literalExpression ''
             {
               "phone" = {
@@ -27,7 +29,7 @@
 
         folders = lib.mkOption {
           type = lib.types.attrs;
-          default = {};
+          default = { };
           example = lib.literalExpression ''
             {
               "Documents" = {

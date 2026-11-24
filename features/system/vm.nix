@@ -5,9 +5,11 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.system.vm;
-    in {
+    in
+    {
       options.nixosModules.system.vm = {
         username = lib.mkOption {
           type = lib.types.str;
@@ -21,7 +23,7 @@
         programs.dconf.enable = true;
 
         # Add user to libvirtd group
-        users.users.${cfg.username}.extraGroups = ["libvirtd"];
+        users.users.${cfg.username}.extraGroups = [ "libvirtd" ];
 
         # Install necessary packages
         environment.systemPackages = with pkgs; [
@@ -49,7 +51,7 @@
 
         networking = {
           firewall = {
-            trustedInterfaces = ["virbr0"];
+            trustedInterfaces = [ "virbr0" ];
           };
         };
       };

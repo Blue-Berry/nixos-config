@@ -4,9 +4,10 @@
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
-        boot.supportedFilesystems = ["ntfs"];
+        boot.supportedFilesystems = [ "ntfs" ];
       };
     }
   );

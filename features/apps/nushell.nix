@@ -6,9 +6,11 @@
       pkgs,
       nix-update-script,
       ...
-    }: let
+    }:
+    let
       userCfg = config.commonModules.system.user;
-    in {
+    in
+    {
       config = {
         programs = {
           nushell = {

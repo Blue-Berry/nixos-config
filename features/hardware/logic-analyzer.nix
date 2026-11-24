@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         environment.systemPackages = [
           pkgs.sigrok-firmware-fx2lafw

@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         # nixpkgs' native module (the upstreamed Svenum one). userService runs the
         # tray app, matching the old services.solaar behaviour.

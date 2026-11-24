@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   # The upstream Home Manager Niri module does not enable programs.niri when
   # this configuration is installed, so consumers need a composition marker.
   dendritic.home.base.options.homeModules.desktop.niriConfigured = lib.mkOption {

@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         home.packages = with pkgs; [
           mpc
@@ -77,11 +78,11 @@
               };
               "group/clockG" = {
                 "orientation" = "horizontal";
-                "modules" = ["clock"];
+                "modules" = [ "clock" ];
               };
               "group/trayG" = {
                 "orientation" = "horizontal";
-                "modules" = ["tray"];
+                "modules" = [ "tray" ];
               };
               "group/comms" = {
                 "orientation" = "horizontal";

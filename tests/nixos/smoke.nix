@@ -4,8 +4,8 @@
 }:
 pkgs.testers.runNixOSTest {
   name = "shared-user-ssh";
-  nodes.machine = {config, ...}: {
-    imports = [commonSystem];
+  nodes.machine = { config, ... }: {
+    imports = [ commonSystem ];
     commonModules.system.user.username = "liam";
     users.users.${config.commonModules.system.user.username} = {
       isNormalUser = true;

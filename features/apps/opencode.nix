@@ -1,43 +1,24 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.home.commonApps = (
     {
       lib,
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         programs.opencode = {
           enable = true;
           # package = inputs.opencode-nix.packages.${pkgs.system}.default;
-          tui.theme = "lucent-orng";
+          # Keep the existing CLI preferences writable alongside the Nix settings.
+          mutableSettings = true;
+          cli.theme.name = "lucent-orng";
           settings = {
-            autoshare = false;
-            autoupdate = true;
-            lsp = {
-              ocamllsp = {
-                command = ["ocamllsp"];
-                extensions = [
-                  ".ml"
-                  ".mli"
-                ];
-              };
-              nil = {
-                command = ["nil"];
-                extensions = [".nix"];
-              };
-              nixd = {
-                command = ["nixd"];
-                extensions = [".nix"];
-              };
-              tinymist = {
-                command = ["tinymist"];
-                extensions = [".typst"];
-              };
-            };
+            update = "auto";
             formatter = {
               ocamlformat = {
-                command = ["ocamlformat"];
+                command = [ "ocamlformat" ];
                 extensions = [
                   ".ml"
                   ".mli"

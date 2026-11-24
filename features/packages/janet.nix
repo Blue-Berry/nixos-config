@@ -5,7 +5,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         home.sessionVariables = {
           JANET_LIBPATH = "${pkgs.janet}/lib";

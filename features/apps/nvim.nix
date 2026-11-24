@@ -1,14 +1,14 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.profiles.work.nixos = (
     {
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       config = {
         programs.neovim = {
           enable = true;
-          defaultEditor = true;
         };
       };
     }
@@ -19,7 +19,8 @@
       config,
       pkgs,
       ...
-    }: {
+    }:
+    {
       config = {
         programs.neovim = {
           enable = true;

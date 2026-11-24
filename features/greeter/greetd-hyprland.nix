@@ -5,9 +5,11 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.greeter.greetdHyprland;
-    in {
+    in
+    {
       options.nixosModules.greeter.greetdHyprland = {
         username = lib.mkOption {
           type = lib.types.str;

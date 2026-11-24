@@ -5,9 +5,11 @@
       config,
       pkgs,
       ...
-    }: let
+    }:
+    let
       cfg = config.homeModules.apps.anki;
-    in {
+    in
+    {
       options.homeModules.apps.anki = {
         username = lib.mkOption {
           type = lib.types.str;
@@ -29,10 +31,7 @@
       config = {
         programs.anki = {
           enable = true;
-          theme =
-            if cfg.darkMode
-            then "dark"
-            else "light";
+          theme = if cfg.darkMode then "dark" else "light";
           profiles."User 1".sync = {
             autoSync = true;
             username = cfg.username;

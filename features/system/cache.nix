@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   dendritic.nixos.base = {
     nix.settings = {
       substituters = lib.mkOrder 900 [

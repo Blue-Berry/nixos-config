@@ -1,10 +1,11 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   dendritic.nixos.commonSystem = (
     {
       lib,
       config,
       ...
-    }: {
+    }:
+    {
       # imports = [
       #   inputs.dms.nixosModules.dank-material-shell
       # ];
@@ -21,7 +22,8 @@
       lib,
       pkgs,
       ...
-    }: {
+    }:
+    {
       imports = [
         inputs.dms.homeModules.dank-material-shell
         inputs.dms.homeModules.niri
@@ -64,12 +66,13 @@
           };
           # Niri integrations
           niri =
-            if config.homeModules.desktop.niriConfigured
-            then {
-              enableSpawn = false; # Using systemd service instead
-              # Using includes (default) instead of enableKeybinds to avoid conflicts
-            }
-            else {};
+            if config.homeModules.desktop.niriConfigured then
+              {
+                enableSpawn = false; # Using systemd service instead
+                # Using includes (default) instead of enableKeybinds to avoid conflicts
+              }
+            else
+              { };
 
           plugins = {
             # Simply enable plugins by their ID (from the registry)

@@ -4,13 +4,15 @@
       lib,
       config,
       ...
-    }: let
+    }:
+    let
       cfg = config.nixosModules.system.ports;
-    in {
+    in
+    {
       options.nixosModules.system.ports = {
         allowedTCPPorts = lib.mkOption {
           type = lib.types.listOf lib.types.int;
-          default = [57621]; # Spotify sync
+          default = [ 57621 ]; # Spotify sync
           example = [
             80
             443
@@ -21,7 +23,7 @@
 
         allowedUDPPorts = lib.mkOption {
           type = lib.types.listOf lib.types.int;
-          default = [5353]; # mDNS (already handled by wireguard module for 51820)
+          default = [ 5353 ]; # mDNS (already handled by wireguard module for 51820)
           example = [
             53
             123
