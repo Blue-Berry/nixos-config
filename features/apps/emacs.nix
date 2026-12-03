@@ -92,8 +92,6 @@
           nixfmt-rfc-style
           emacs
           golangci-lint
-          # wuzapi backend for wasabi (WhatsApp client)
-          wuzapi
           # For image preview
           vips
           (aspellWithDicts (
